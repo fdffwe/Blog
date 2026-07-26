@@ -1,0 +1,10 @@
+com/blog/controller/UserController.class
+com/blog/mapper/UserMapper.class
+com/blog/model/dto/RegisterDTO.class
+com/blog/BlogApplication.class
+com/blog/entity/User.class
+com/blog/common/GlobalExceptionHandler.class
+com/blog/service/UserService.class
+com/blog/service/impl/UserServiceImpl.class
+com/blog/controller/TestController.class
+com/blog/common/Result.class

@@ -20,6 +20,7 @@ CREATE TABLE `sys_user` (
     `email`         VARCHAR(100)    DEFAULT NULL             COMMENT '邮箱',
     `avatar`        VARCHAR(500)    DEFAULT NULL             COMMENT '头像URL',
     `status`        TINYINT         NOT NULL DEFAULT 1       COMMENT '状态：0-禁用，1-启用',
+    `role`          TINYINT         NOT NULL DEFAULT 0       COMMENT '角色：0-普通用户，1-管理员',
     `create_time`   DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
     `update_time`   DATETIME        NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
     PRIMARY KEY (`id`),
