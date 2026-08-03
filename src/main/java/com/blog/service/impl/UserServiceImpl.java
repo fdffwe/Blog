@@ -2,19 +2,29 @@ package com.blog.service.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.blog.common.JwtUtil;
 import com.blog.entity.User;
 import com.blog.mapper.UserMapper;
+import com.blog.model.dto.LoginDTO;
 import com.blog.service.UserService;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
 
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * 用户 Service 实现类
  */
 @Service
 public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
+
+    private final JwtUtil jwtUtil;
+
+    public UserServiceImpl(JwtUtil jwtUtil) {
+        this.jwtUtil = jwtUtil;
+    }
 
     @Override
     public void register(String username, String password, String nickname) {
@@ -39,6 +49,40 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
         // 6. 保存用户
         this.save(user);
+    }
+
+    @Override
+    public Map<String, Object> login(LoginDTO loginDTO) {
+        // 1. 根据用户名查询用户
+        LambdaQueryWrapper<User> wrapper = new LambdaQueryWrapper<>();
+        wrapper.eq(User::getUsername, loginDTO.getUsername());
+        User user = this.getOne(wrapper);
+        
+        // 2. 检查用户是否存在
+        if (user == null) {
+            throw new RuntimeException("用户名或密码错误");
+        }
+        
+        // 3. 检查用户状态
+        if (user.getStatus() == 0) {
+            throw new RuntimeException("账户已被禁用");
+        }
+        
+        // 4. 验证密码
+        String encryptedPassword = DigestUtils.md5DigestAsHex(loginDTO.getPassword().getBytes(StandardCharsets.UTF_8));
+        if (!user.getPassword().equals(encryptedPassword)) {
+            throw new RuntimeException("用户名或密码错误");
+        }
+        
+        // 5. 生成JWT token
+        String token = jwtUtil.generateToken(user.getId(), user.getUsername(), user.getRole());
+        
+        // 6. 构建返回结果
+        Map<String, Object> result = new HashMap<>();
+        result.put("token", token);
+        result.put("userInfo", user);
+        
+        return result;
     }
 
 }

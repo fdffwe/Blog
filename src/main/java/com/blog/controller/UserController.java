@@ -1,6 +1,7 @@
 package com.blog.controller;
 
 import com.blog.common.Result;
+import com.blog.model.dto.LoginDTO;
 import com.blog.model.dto.RegisterDTO;
 import com.blog.service.UserService;
 import jakarta.validation.Valid;
@@ -34,6 +35,16 @@ public class UserController {
                 registerDTO.getNickname()
         );
         return Result.success();
+    }
+
+    /**
+     * 用户登录
+     * POST /user/login
+     */
+    @PostMapping("/login")
+    public Result<Object> login(@Valid @RequestBody LoginDTO loginDTO) {
+        var loginResult = userService.login(loginDTO);
+        return Result.success(loginResult);
     }
 
 }
