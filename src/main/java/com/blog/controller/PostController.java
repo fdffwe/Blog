@@ -1,12 +1,12 @@
 package com.blog.controller;
 
+import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.blog.common.Result;
 import com.blog.model.dto.PostDTO;
 import com.blog.service.PostService;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 /**
  * 文章 Controller
@@ -26,8 +26,9 @@ public class PostController {
      * POST /post
      */
     @PostMapping
-    public Result<Long> createPost(@Valid @RequestBody PostDTO postDTO) {
-        Long postId = postService.createPost(postDTO);
+    public Result<Long> createPost(@Valid @RequestBody PostDTO postDTO,
+                                   @RequestAttribute("userId") Long userId) {
+        Long postId = postService.createPost(postDTO, userId);
         return Result.success(postId);
     }
 
@@ -36,8 +37,10 @@ public class PostController {
      * PUT /post
      */
     @PutMapping
-    public Result<Void> updatePost(@Valid @RequestBody PostDTO postDTO) {
-        postService.updatePost(postDTO);
+    public Result<Void> updatePost(@Valid @RequestBody PostDTO postDTO,
+                                   @RequestAttribute("userId") Long userId,
+                                   @RequestAttribute("role") Integer role) {
+        postService.updatePost(postDTO, userId, role);
         return Result.success();
     }
 
@@ -46,8 +49,10 @@ public class PostController {
      * DELETE /post/{id}
      */
     @DeleteMapping("/{id}")
-    public Result<Void> deletePost(@PathVariable Long id) {
-        postService.deletePost(id);
+    public Result<Void> deletePost(@PathVariable Long id,
+                                   @RequestAttribute("userId") Long userId,
+                                   @RequestAttribute("role") Integer role) {
+        postService.deletePost(id, userId, role);
         return Result.success();
     }
 
@@ -56,24 +61,32 @@ public class PostController {
      * GET /post/{id}
      */
     @GetMapping("/{id}")
-    public Result<PostDTO> getPostDetail(@PathVariable Long id) {
-        PostDTO postDTO = postService.getPostDetail(id);
-        // 增加浏览量
-        postService.incrementViewCount(id);
+    public Result<PostDTO> getPostDetail(@PathVariable Long id,
+                                         @RequestAttribute("userId") Long userId,
+                                         @RequestAttribute("role") Integer role,
+                                         HttpServletRequest request) {
+        PostDTO postDTO = postService.getPostDetail(id, userId, role);
+        // 记录浏览量（已发布文章按会话去重）；计入本次浏览则展示值同步 +1
+        if (postService.recordView(id, request) && postDTO.getViewCount() != null) {
+            postDTO.setViewCount(postDTO.getViewCount() + 1);
+        }
         return Result.success(postDTO);
     }
 
     /**
-     * 获取文章列表
-     * GET /post/list?page=1&size=10&status=1
+     * 获取文章列表（分页）
+     * GET /post/list?page=1&size=10&status=1&authorId=2
      */
     @GetMapping("/list")
-    public Result<List<PostDTO>> getPostList(
+    public Result<IPage<PostDTO>> getPostList(
             @RequestParam(defaultValue = "1") Integer page,
             @RequestParam(defaultValue = "10") Integer size,
-            @RequestParam(required = false) Integer status) {
-        List<PostDTO> postList = postService.getPostList(page, size, status);
-        return Result.success(postList);
+            @RequestParam(required = false) Integer status,
+            @RequestParam(required = false) Long authorId,
+            @RequestAttribute("userId") Long userId,
+            @RequestAttribute("role") Integer role) {
+        IPage<PostDTO> postPage = postService.getPostList(page, size, status, authorId, userId, role);
+        return Result.success(postPage);
     }
 
 }

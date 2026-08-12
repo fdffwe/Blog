@@ -89,9 +89,12 @@ import { useRouter, useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { getPostDetail, updatePost } from '@/api/post'
 import { getCategoryList } from '@/api/category'
+import { useAuthStore } from '@/stores/auth'
+import type { Category } from '@/types/api'
 
 const router = useRouter()
 const route = useRoute()
+const authStore = useAuthStore()
 const formRef = ref()
 
 const loading = ref(false)
@@ -107,7 +110,7 @@ const postForm = reactive({
   allowComment: 1
 })
 
-const categories = ref([])
+const categories = ref<Category[]>([])
 
 const formRules = {
   title: [
@@ -131,6 +134,12 @@ const loadPost = async (id: number) => {
   try {
     loading.value = true
     const post = await getPostDetail(id)
+    // 权限校验：非作者且非管理员无权编辑（后端亦有兜底）
+    if (post.authorId !== authStore.userInfo?.id && authStore.userInfo?.role !== 1) {
+      ElMessage.error('无权编辑该文章')
+      router.push('/dashboard/posts')
+      return
+    }
     Object.assign(postForm, post)
   } catch (error) {
     console.error('加载文章失败:', error)

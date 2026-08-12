@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
+import { isTokenExpired } from '@/utils/token'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -50,16 +51,22 @@ const router = createRouter({
           meta: { requiresAuth: true }
         },
         {
+          path: 'posts/detail/:id',
+          name: 'PostDetail',
+          component: () => import('@/views/posts/PostDetail.vue'),
+          meta: { requiresAuth: true }
+        },
+        {
           path: 'categories',
           name: 'CategoryList',
           component: () => import('@/views/categories/CategoryList.vue'),
-          meta: { requiresAuth: true }
+          meta: { requiresAuth: true, requiresAdmin: true }
         },
         {
           path: 'tags',
           name: 'TagList',
           component: () => import('@/views/tags/TagList.vue'),
-          meta: { requiresAuth: true }
+          meta: { requiresAuth: true, requiresAdmin: true }
         },
         {
           path: 'profile',
@@ -75,12 +82,17 @@ const router = createRouter({
 // 路由守卫
 router.beforeEach((to, from, next) => {
   const authStore = useAuthStore()
-  
+
+  // token 已过期：先清理登录态，避免带无效 token 进入页面触发 401 弹窗循环
+  if (authStore.token && isTokenExpired(authStore.token)) {
+    authStore.clearAuth()
+  }
+
   // 初始化用户信息
   if (authStore.token && !authStore.userInfo) {
     authStore.initUserInfo()
   }
-  
+
   const isAuthenticated = authStore.isAuthenticated
   
   // 需要认证的页面
@@ -94,7 +106,13 @@ router.beforeEach((to, from, next) => {
     next('/dashboard')
     return
   }
-  
+
+  // 需要管理员权限的页面
+  if (to.meta.requiresAdmin && authStore.userInfo?.role !== 1) {
+    next('/dashboard/posts')
+    return
+  }
+
   next()
 })
 

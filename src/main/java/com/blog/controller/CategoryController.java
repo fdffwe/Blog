@@ -1,5 +1,6 @@
 package com.blog.controller;
 
+import com.blog.common.RequireAdmin;
 import com.blog.common.Result;
 import com.blog.entity.Category;
 import com.blog.service.CategoryService;
@@ -26,6 +27,7 @@ public class CategoryController {
      * POST /category
      */
     @PostMapping
+    @RequireAdmin
     public Result<Long> createCategory(@Valid @RequestBody Category category) {
         Long categoryId = categoryService.createCategory(category);
         return Result.success(categoryId);
@@ -36,6 +38,7 @@ public class CategoryController {
      * PUT /category
      */
     @PutMapping
+    @RequireAdmin
     public Result<Void> updateCategory(@Valid @RequestBody Category category) {
         categoryService.updateCategory(category);
         return Result.success();
@@ -46,6 +49,7 @@ public class CategoryController {
      * DELETE /category/{id}
      */
     @DeleteMapping("/{id}")
+    @RequireAdmin
     public Result<Void> deleteCategory(@PathVariable Long id) {
         categoryService.deleteCategory(id);
         return Result.success();

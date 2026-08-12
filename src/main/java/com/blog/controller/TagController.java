@@ -1,5 +1,6 @@
 package com.blog.controller;
 
+import com.blog.common.RequireAdmin;
 import com.blog.common.Result;
 import com.blog.entity.Tag;
 import com.blog.service.TagService;
@@ -26,6 +27,7 @@ public class TagController {
      * POST /tag
      */
     @PostMapping
+    @RequireAdmin
     public Result<Long> createTag(@Valid @RequestBody Tag tag) {
         Long tagId = tagService.createTag(tag);
         return Result.success(tagId);
@@ -36,6 +38,7 @@ public class TagController {
      * PUT /tag
      */
     @PutMapping
+    @RequireAdmin
     public Result<Void> updateTag(@Valid @RequestBody Tag tag) {
         tagService.updateTag(tag);
         return Result.success();
@@ -46,6 +49,7 @@ public class TagController {
      * DELETE /tag/{id}
      */
     @DeleteMapping("/{id}")
+    @RequireAdmin
     public Result<Void> deleteTag(@PathVariable Long id) {
         tagService.deleteTag(id);
         return Result.success();

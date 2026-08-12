@@ -1,0 +1,1 @@
+import{P as s}from"./index-DuEU5xZ9.js";const o=t=>s.post("/post",t),r=t=>s.put("/post",t),a=t=>s.delete(`/post/${t}`),n=t=>s.get(`/post/${t}`),p=t=>s.get("/post/list",{params:t});export{n as a,o as c,a as d,p as g,r as u};

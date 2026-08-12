@@ -111,17 +111,18 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus } from '@element-plus/icons-vue'
 import { getCategoryList, createCategory, updateCategory, deleteCategory as apiDeleteCategory } from '@/api/category'
+import type { Category } from '@/types/api'
 
 const router = useRouter()
 
 const loading = ref(false)
 const submitting = ref(false)
-const categories = ref([])
+const categories = ref<Category[]>([])
 const showCreateDialog = ref(false)
 const isEditing = ref(false)
 const editingId = ref<number | null>(null)

@@ -4,7 +4,7 @@ server:
 spring:
   datasource:
     # 1. 把 localhost 改成 127.0.0.1（防止 WSL 把地址解析错）
-    url: jdbc:mysql://172.25.240.1:3306/blog_system?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    url: jdbc:mysql://localhost:3306/blog_system?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
     username: root
     # 2. 检查这里！必须是你 DBeaver 连 MySQL 时用的真实密码（比如 123456 或 admin）
     password: 12345678

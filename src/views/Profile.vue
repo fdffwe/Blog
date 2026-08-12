@@ -93,6 +93,7 @@ import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { useAuthStore } from '@/stores/auth'
+import { updateProfile as updateProfileApi } from '@/api/auth'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -160,23 +161,26 @@ onMounted(() => {
 
 const updateProfile = async () => {
   if (!formRef.value) return
-  
+
   try {
     await formRef.value.validate()
     updating.value = true
-    
-    // TODO: 调用后端API更新用户信息
-    // 这里暂时模拟更新成功
-    await new Promise(resolve => setTimeout(resolve, 1000))
-    
+
+    // 调用后端 API 更新用户信息（昵称 + 可选改密码）
+    await updateProfileApi({
+      nickname: profileForm.nickname,
+      oldPassword: profileForm.oldPassword,
+      newPassword: profileForm.newPassword
+    })
+
     // 更新本地用户信息
     if (authStore.userInfo) {
       authStore.userInfo.nickname = profileForm.nickname
       localStorage.setItem('userInfo', JSON.stringify(authStore.userInfo))
     }
-    
+
     ElMessage.success('更新成功')
-    
+
     // 清空密码字段
     profileForm.oldPassword = ''
     profileForm.newPassword = ''

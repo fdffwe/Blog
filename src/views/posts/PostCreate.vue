@@ -89,6 +89,7 @@ import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { createPost, updatePost } from '@/api/post'
 import { getCategoryList } from '@/api/category'
+import type { Category } from '@/types/api'
 
 const router = useRouter()
 const formRef = ref()
@@ -105,7 +106,7 @@ const postForm = reactive({
   allowComment: 1
 })
 
-const categories = ref([])
+const categories = ref<Category[]>([])
 
 const formRules = {
   title: [

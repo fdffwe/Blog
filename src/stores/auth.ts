@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import { login, register, getCurrentUser } from '@/api/auth'
-import type { LoginParams, UserInfo, LoginResponse } from '@/types/api'
+import type { LoginParams, RegisterParams, UserInfo, LoginResponse } from '@/types/api'
 import { ElMessage } from 'element-plus'
 
 interface AuthState {
@@ -45,7 +45,7 @@ export const useAuthStore = defineStore('auth', {
       }
     },
 
-    async registerAction(registerData: LoginParams) {
+    async registerAction(registerData: RegisterParams) {
       try {
         await register(registerData)
         ElMessage.success('注册成功，请登录')
@@ -69,14 +69,18 @@ export const useAuthStore = defineStore('auth', {
       }
     },
 
-    logoutAction() {
+    // 清除登录态（清空 store 状态与 localStorage，不弹提示）。供退出登录、401 处理、路由守卫共用
+    clearAuth() {
       this.token = null
       this.userInfo = null
       this.isAuthenticated = false
-      
+
       localStorage.removeItem('token')
       localStorage.removeItem('userInfo')
-      
+    },
+
+    logoutAction() {
+      this.clearAuth()
       ElMessage.success('已退出登录')
     }
   }

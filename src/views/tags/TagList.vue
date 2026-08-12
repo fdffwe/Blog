@@ -123,12 +123,13 @@ import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus } from '@element-plus/icons-vue'
 import { getTagList, createTag, updateTag, deleteTag as apiDeleteTag } from '@/api/tag'
+import type { Tag } from '@/types/api'
 
 const router = useRouter()
 
 const loading = ref(false)
 const submitting = ref(false)
-const tags = ref([])
+const tags = ref<Tag[]>([])
 const showCreateDialog = ref(false)
 const isEditing = ref(false)
 const editingId = ref<number | null>(null)

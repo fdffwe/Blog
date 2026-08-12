@@ -1,0 +1,1 @@
+import{P as e}from"./index-DuEU5xZ9.js";const a=t=>e.post("/category",t),o=t=>e.put("/category",t),s=t=>e.delete(`/category/${t}`),g=t=>e.get("/category/list",{params:{status:t}});export{a as c,s as d,g,o as u};

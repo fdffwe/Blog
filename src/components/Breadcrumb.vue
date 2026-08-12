@@ -16,13 +16,13 @@ import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
-const breadcrumbs = ref([])
+const breadcrumbs = ref<Array<{ path: string; title: string }>>([])
 
 const generateBreadcrumbs = () => {
   const matched = route.matched.filter(item => item.meta && item.meta.title)
   breadcrumbs.value = matched.map(item => ({
     path: item.path,
-    title: item.meta.title || item.name
+    title: String(item.meta.title || item.name)
   }))
 }
 

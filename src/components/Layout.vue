@@ -19,12 +19,12 @@
           <template #title>文章管理</template>
         </el-menu-item>
         
-        <el-menu-item index="/dashboard/categories">
+        <el-menu-item v-if="isAdmin" index="/dashboard/categories">
           <el-icon><Folder /></el-icon>
           <template #title>分类管理</template>
         </el-menu-item>
-        
-        <el-menu-item index="/dashboard/tags">
+
+        <el-menu-item v-if="isAdmin" index="/dashboard/tags">
           <el-icon><PriceTag /></el-icon>
           <template #title>标签管理</template>
         </el-menu-item>
@@ -95,6 +95,7 @@ const asideWidth = computed(() => isCollapse.value ? '64px' : '200px')
 
 const activeMenu = computed(() => route.path)
 const userInfo = computed(() => authStore.userInfo)
+const isAdmin = computed(() => authStore.userInfo?.role === 1)
 
 const toggleSidebar = () => {
   isCollapse.value = !isCollapse.value

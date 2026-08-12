@@ -42,6 +42,13 @@ export interface RegisterParams {
   nickname: string
 }
 
+// 个人资料修改参数类型
+export interface ProfileDTO {
+  nickname: string
+  oldPassword: string
+  newPassword: string
+}
+
 // 文章相关类型
 export interface Post {
   id: number
@@ -57,8 +64,8 @@ export interface Post {
   status: number
   isTop: number
   allowComment: number
-  createTime: string
-  updateTime: string
+  createTime?: string
+  updateTime?: string
   authorName?: string
 }
 
@@ -81,8 +88,8 @@ export interface Category {
   icon?: string
   sortOrder: number
   status: number
-  createTime: string
-  updateTime: string
+  createTime?: string
+  updateTime?: string
 }
 
 // 标签相关类型
@@ -93,6 +100,27 @@ export interface Tag {
   color?: string
   sortOrder: number
   status: number
-  createTime: string
-  updateTime: string
+  createTime?: string
+  updateTime?: string
+}
+
+// 评论相关类型
+export interface Comment {
+  id: number
+  articleId: number
+  userId: number
+  parentId?: number
+  replyToUserId?: number
+  content: string
+  authorName?: string
+  replyToUserName?: string
+  createTime?: string
+}
+
+// 新增评论参数类型
+export interface CommentCreateParams {
+  articleId: number
+  content: string
+  parentId?: number
+  replyToUserId?: number
 }

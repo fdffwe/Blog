@@ -6,6 +6,7 @@ import io.jsonwebtoken.Claims;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.stereotype.Component;
+import org.springframework.web.method.HandlerMethod;
 import org.springframework.web.servlet.HandlerInterceptor;
 
 /**
@@ -48,6 +49,18 @@ public class JwtInterceptor implements HandlerInterceptor {
         request.setAttribute("userId", claims.get("userId", Long.class));
         request.setAttribute("username", claims.get("username", String.class));
         request.setAttribute("role", claims.get("role", Integer.class));
+
+        // 校验管理员权限：方法标注了 @RequireAdmin 时要求 role=1
+        if (handler instanceof HandlerMethod handlerMethod) {
+            RequireAdmin requireAdmin = handlerMethod.getMethodAnnotation(RequireAdmin.class);
+            if (requireAdmin != null) {
+                Integer role = (Integer) request.getAttribute("role");
+                if (!Integer.valueOf(1).equals(role)) {
+                    sendErrorResponse(response, HttpServletResponse.SC_FORBIDDEN, "无权限，仅管理员可操作");
+                    return false;
+                }
+            }
+        }
 
         return true;
     }

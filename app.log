@@ -1,0 +1,1335 @@
+nohup: ignoring input
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.0)
+
+2026-08-07T10:52:51.561+08:00  INFO 89950 --- [           main] com.blog.BlogApplication                 : Starting BlogApplication v1.0.0-SNAPSHOT using Java 21.0.11 with PID 89950 (/home/yaner/demo/Blog/target/blog-server-1.0.0-SNAPSHOT.jar started by yaner in /home/yaner/demo/Blog)
+2026-08-07T10:52:51.566+08:00  INFO 89950 --- [           main] com.blog.BlogApplication                 : No active profile set, falling back to 1 default profile: "default"
+2026-08-07T10:52:53.158+08:00  INFO 89950 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-08-07T10:52:53.177+08:00  INFO 89950 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-08-07T10:52:53.178+08:00  INFO 89950 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.16]
+2026-08-07T10:52:53.235+08:00  INFO 89950 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-08-07T10:52:53.238+08:00  INFO 89950 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1562 ms
+Logging initialized using 'class org.apache.ibatis.logging.stdout.StdOutImpl' adapter.
+Initialization Sequence datacenterId:1 workerId:2
+ _ _   |_  _ _|_. ___ _ |    _ 
+| | |\/|_)(_| | |_\  |_)||_|_\ 
+     /               |         
+                        3.5.5 
+2026-08-07T10:52:54.577+08:00  INFO 89950 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path ''
+2026-08-07T10:52:54.586+08:00  INFO 89950 --- [           main] com.blog.BlogApplication                 : Started BlogApplication in 3.57 seconds (process running for 4.106)
+2026-08-07T12:20:12.356+08:00  INFO 89950 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-08-07T12:20:12.360+08:00  INFO 89950 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-08-07T12:20:12.372+08:00  INFO 89950 --- [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 12 ms
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5c075bc5] was not registered for synchronization because synchronization is not active
+2026-08-07T12:20:12.804+08:00  INFO 89950 --- [nio-8080-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-08-07T12:20:13.295+08:00  INFO 89950 --- [nio-8080-exec-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4bc15b04
+2026-08-07T12:20:13.298+08:00  INFO 89950 --- [nio-8080-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+JDBC Connection [HikariProxyConnection@373128788 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE (username = ?)
+==> Parameters: admin(String)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 1, admin, e10adc3949ba59abbe56e057f20f883e, 管理员小明, https://example.com/avatars/admin.png, admin@blog.com, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@5c075bc5]
+Creating a new SqlSession
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146]
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42f26fb0]
+JDBC Connection [HikariProxyConnection@898272315 wrapping com.mysql.cj.jdbc.ConnectionImpl@5a3ec0f2] will be managed by Spring
+JDBC Connection [HikariProxyConnection@1410952288 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM article WHERE is_deleted = 0
+==>  Preparing: SELECT COUNT(*) AS total FROM article WHERE is_deleted = 0
+==> Parameters: 
+==> Parameters: 
+<==    Columns: total
+<==        Row: 8
+<==    Columns: total
+<==        Row: 8
+<==      Total: 1
+<==      Total: 1
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE is_deleted=0 ORDER BY is_top DESC,sort_order ASC,create_time DESC LIMIT ?
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE is_deleted=0 ORDER BY is_top DESC,sort_order ASC,create_time DESC LIMIT ?
+==> Parameters: 10(Long)
+==> Parameters: 5(Long)
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==        Row: 1, Spring Boot 3 快速入门指南, <<BLOB>>, 本文介绍 Spring Boot 3 的核心特性与快速搭建项目的方法。, null, 1, 1, 1280, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 1, Spring Boot 3 快速入门指南, <<BLOB>>, 本文介绍 Spring Boot 3 的核心特性与快速搭建项目的方法。, null, 1, 1, 1280, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, Redis 缓存实战：从入门到精通, <<BLOB>>, 全面介绍 Redis 的数据结构、持久化方案以及常见问题的解决方案。, null, 2, 3, 1530, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, Redis 缓存实战：从入门到精通, <<BLOB>>, 全面介绍 Redis 的数据结构、持久化方案以及常见问题的解决方案。, null, 2, 3, 1530, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, Vue 3 Composition API 实战, <<BLOB>>, 深入理解 Vue 3 Composition API 的使用场景与最佳实践。, null, 2, 2, 960, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, Vue 3 Composition API 实战, <<BLOB>>, 深入理解 Vue 3 Composition API 的使用场景与最佳实践。, null, 2, 2, 960, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, MySQL 索引优化实践, <<BLOB>>, 分享 MySQL 索引优化的 10 条实用建议，助你写出高性能 SQL。, null, 3, 3, 2100, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, MySQL 索引优化实践, <<BLOB>>, 分享 MySQL 索引优化的 10 条实用建议，助你写出高性能 SQL。, null, 3, 3, 2100, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4, Docker Compose 编排微服务, <<BLOB>>, 使用 Docker Compose 一键启动开发环境中的所有服务。, null, 1, 4, 756, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4, Docker Compose 编排微服务, <<BLOB>>, 使用 Docker Compose 一键启动开发环境中的所有服务。, null, 1, 4, 756, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 5
+<==        Row: 6, Go 语言并发编程模式, <<BLOB>>, Go 的 goroutine 和 channel 让并发编程变得简单，本文总结常见并发模式。, null, 4, 1, 830, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42f26fb0]
+<==        Row: 7, 关于技术写作的一些思考, <<BLOB>>, 聊聊我为什么开始写博客，以及技术写作带给我的收获。, null, 1, 5, 420, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 8, 设计模式：单例模式的 N 种写法, <<BLOB>>, 深入探讨单例模式的各种实现方式及其优缺点。, null, 3, 1, 0, 0, 0, 0, 0, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 8
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146] from current transaction
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42f26fb0] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 1(Long)
+==> Parameters: 1(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 1, admin, e10adc3949ba59abbe56e057f20f883e, 管理员小明, https://example.com/avatars/admin.png, admin@blog.com, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==        Row: 1, admin, e10adc3949ba59abbe56e057f20f883e, 管理员小明, https://example.com/avatars/admin.png, admin@blog.com, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42f26fb0]
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42f26fb0] from current transaction
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 2(Long)
+==> Parameters: 2(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 2, zhangsan, e10adc3949ba59abbe56e057f20f883e, 张三, https://example.com/avatars/zhangsan.png, zhangsan@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146]
+<==        Row: 2, zhangsan, e10adc3949ba59abbe56e057f20f883e, 张三, https://example.com/avatars/zhangsan.png, zhangsan@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146] from current transaction
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146]
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42f26fb0]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42f26fb0] from current transaction
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42f26fb0]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42f26fb0] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 3(Long)
+==> Parameters: 3(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 3, lisi, e10adc3949ba59abbe56e057f20f883e, 李四, https://example.com/avatars/lisi.png, lisi@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==        Row: 3, lisi, e10adc3949ba59abbe56e057f20f883e, 李四, https://example.com/avatars/lisi.png, lisi@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42f26fb0]
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42f26fb0] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42f26fb0]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42f26fb0]
+==> Parameters: 4(Long)
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42f26fb0]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42f26fb0]
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 4, wangwu, e10adc3949ba59abbe56e057f20f883e, 王五, https://example.com/avatars/wangwu.png, wangwu@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@348a9146]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@27bb3ee8]
+JDBC Connection [HikariProxyConnection@983572033 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT id,name,description,icon,sort_order,status,create_time,update_time,is_deleted FROM category WHERE is_deleted=0 AND (status = ?) ORDER BY sort_order ASC,create_time ASC
+==> Parameters: 1(Integer)
+<==    Columns: id, name, description, icon, sort_order, status, create_time, update_time, is_deleted
+<==        Row: 1, 后端开发, Java、Go、Python 等后端技术文章, null, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, 前端开发, Vue、React、CSS 等前端技术文章, null, 2, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, 数据库, MySQL、Redis、MongoDB 等数据库相关, null, 3, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4,  DevOps, CI/CD、Docker、K8s 等运维相关, null, 4, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, 杂谈, 技术之外的闲谈与思考, null, 5, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 5
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@27bb3ee8]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@27bb3ee8]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@27bb3ee8]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@27bb3ee8]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1ffb483a]
+JDBC Connection [HikariProxyConnection@1633062682 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT id,name,description,color,sort_order,status,create_time,update_time,is_deleted FROM tag WHERE is_deleted=0 AND (status = ?) ORDER BY sort_order ASC,create_time ASC
+==> Parameters: 1(Integer)
+<==    Columns: id, name, description, color, sort_order, status, create_time, update_time, is_deleted
+<==        Row: 1, Java, null, #E74C3C, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, Spring, null, #27AE60, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, Vue, null, #3498DB, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4, MySQL, null, #E67E22, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, Docker, null, #1ABC9C, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 6, Redis, null, #9B59B6, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 7, Go, null, #00ADD8, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 8, 算法, null, #F39C12, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 9, 设计模式, null, #E91E63, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 10, 最佳实践, null, #2ECC71, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 10
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1ffb483a]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1ffb483a]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1ffb483a]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@1ffb483a]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@34f4b4c3] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@976444461 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE (username = ?)
+==> Parameters: 12(String)
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@34f4b4c3]
+2026-08-07T12:21:17.690+08:00 ERROR 89950 --- [nio-8080-exec-6] com.blog.common.GlobalExceptionHandler   : 运行时异常: 用户名或密码错误
+
+java.lang.RuntimeException: 用户名或密码错误
+	at com.blog.service.impl.UserServiceImpl.login(UserServiceImpl.java:64) ~[!/:1.0.0-SNAPSHOT]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:352) ~[spring-aop-6.1.1.jar!/:6.1.1]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:713) ~[spring-aop-6.1.1.jar!/:6.1.1]
+	at com.blog.service.impl.UserServiceImpl$$SpringCGLIB$$0.login(<generated>) ~[!/:1.0.0-SNAPSHOT]
+	at com.blog.controller.UserController.login(UserController.java:51) ~[!/:1.0.0-SNAPSHOT]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:254) ~[spring-web-6.1.1.jar!/:6.1.1]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:182) ~[spring-web-6.1.1.jar!/:6.1.1]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:118) ~[spring-webmvc-6.1.1.jar!/:6.1.1]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:917) ~[spring-webmvc-6.1.1.jar!/:6.1.1]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:829) ~[spring-webmvc-6.1.1.jar!/:6.1.1]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:87) ~[spring-webmvc-6.1.1.jar!/:6.1.1]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1089) ~[spring-webmvc-6.1.1.jar!/:6.1.1]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:979) ~[spring-webmvc-6.1.1.jar!/:6.1.1]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1014) ~[spring-webmvc-6.1.1.jar!/:6.1.1]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914) ~[spring-webmvc-6.1.1.jar!/:6.1.1]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.1.1.jar!/:6.1.1]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.16.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91) ~[spring-web-6.1.1.jar!/:6.1.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.1.jar!/:6.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-6.1.1.jar!/:6.1.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.1.jar!/:6.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-6.1.1.jar!/:6.1.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.1.jar!/:6.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.1.1.jar!/:6.1.1]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.1.1.jar!/:6.1.1]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:167) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:340) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:391) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:896) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1744) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61) ~[tomcat-embed-core-10.1.16.jar!/:na]
+	at java.base/java.lang.Thread.run(Thread.java:1583) ~[na:na]
+
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60ad3038]
+JDBC Connection [HikariProxyConnection@16110146 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM article WHERE is_deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 8
+<==      Total: 1
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE is_deleted=0 ORDER BY is_top DESC,sort_order ASC,create_time DESC LIMIT ?
+==> Parameters: 5(Long)
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==        Row: 1, Spring Boot 3 快速入门指南, <<BLOB>>, 本文介绍 Spring Boot 3 的核心特性与快速搭建项目的方法。, null, 1, 1, 1280, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, Redis 缓存实战：从入门到精通, <<BLOB>>, 全面介绍 Redis 的数据结构、持久化方案以及常见问题的解决方案。, null, 2, 3, 1530, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, Vue 3 Composition API 实战, <<BLOB>>, 深入理解 Vue 3 Composition API 的使用场景与最佳实践。, null, 2, 2, 960, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, MySQL 索引优化实践, <<BLOB>>, 分享 MySQL 索引优化的 10 条实用建议，助你写出高性能 SQL。, null, 3, 3, 2100, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4, Docker Compose 编排微服务, <<BLOB>>, 使用 Docker Compose 一键启动开发环境中的所有服务。, null, 1, 4, 756, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 5
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60ad3038]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60ad3038] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 1, admin, e10adc3949ba59abbe56e057f20f883e, 管理员小明, https://example.com/avatars/admin.png, admin@blog.com, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60ad3038]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60ad3038] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 2(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 2, zhangsan, e10adc3949ba59abbe56e057f20f883e, 张三, https://example.com/avatars/zhangsan.png, zhangsan@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60ad3038]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60ad3038] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60ad3038]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60ad3038] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 3(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 3, lisi, e10adc3949ba59abbe56e057f20f883e, 李四, https://example.com/avatars/lisi.png, lisi@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60ad3038]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60ad3038] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60ad3038]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60ad3038]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60ad3038]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@60ad3038]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3be5568d]
+JDBC Connection [HikariProxyConnection@1125431071 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT id,name,description,icon,sort_order,status,create_time,update_time,is_deleted FROM category WHERE is_deleted=0 AND (status = ?) ORDER BY sort_order ASC,create_time ASC
+==> Parameters: 1(Integer)
+<==    Columns: id, name, description, icon, sort_order, status, create_time, update_time, is_deleted
+<==        Row: 1, 后端开发, Java、Go、Python 等后端技术文章, null, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, 前端开发, Vue、React、CSS 等前端技术文章, null, 2, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, 数据库, MySQL、Redis、MongoDB 等数据库相关, null, 3, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4,  DevOps, CI/CD、Docker、K8s 等运维相关, null, 4, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, 杂谈, 技术之外的闲谈与思考, null, 5, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 5
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3be5568d]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3be5568d]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3be5568d]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3be5568d]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d]
+JDBC Connection [HikariProxyConnection@1170531743 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM article WHERE is_deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 8
+<==      Total: 1
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE is_deleted=0 ORDER BY is_top DESC,sort_order ASC,create_time DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==        Row: 1, Spring Boot 3 快速入门指南, <<BLOB>>, 本文介绍 Spring Boot 3 的核心特性与快速搭建项目的方法。, null, 1, 1, 1280, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, Redis 缓存实战：从入门到精通, <<BLOB>>, 全面介绍 Redis 的数据结构、持久化方案以及常见问题的解决方案。, null, 2, 3, 1530, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, Vue 3 Composition API 实战, <<BLOB>>, 深入理解 Vue 3 Composition API 的使用场景与最佳实践。, null, 2, 2, 960, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, MySQL 索引优化实践, <<BLOB>>, 分享 MySQL 索引优化的 10 条实用建议，助你写出高性能 SQL。, null, 3, 3, 2100, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4, Docker Compose 编排微服务, <<BLOB>>, 使用 Docker Compose 一键启动开发环境中的所有服务。, null, 1, 4, 756, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 6, Go 语言并发编程模式, <<BLOB>>, Go 的 goroutine 和 channel 让并发编程变得简单，本文总结常见并发模式。, null, 4, 1, 830, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 7, 关于技术写作的一些思考, <<BLOB>>, 聊聊我为什么开始写博客，以及技术写作带给我的收获。, null, 1, 5, 420, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 8, 设计模式：单例模式的 N 种写法, <<BLOB>>, 深入探讨单例模式的各种实现方式及其优缺点。, null, 3, 1, 0, 0, 0, 0, 0, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 8
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 1, admin, e10adc3949ba59abbe56e057f20f883e, 管理员小明, https://example.com/avatars/admin.png, admin@blog.com, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 2(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 2, zhangsan, e10adc3949ba59abbe56e057f20f883e, 张三, https://example.com/avatars/zhangsan.png, zhangsan@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 3(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 3, lisi, e10adc3949ba59abbe56e057f20f883e, 李四, https://example.com/avatars/lisi.png, lisi@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 4(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 4, wangwu, e10adc3949ba59abbe56e057f20f883e, 王五, https://example.com/avatars/wangwu.png, wangwu@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7ee9fe3d]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4f64dba1]
+JDBC Connection [HikariProxyConnection@2000551786 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT id,name,description,color,sort_order,status,create_time,update_time,is_deleted FROM tag WHERE is_deleted=0 AND (status = ?) ORDER BY sort_order ASC,create_time ASC
+==> Parameters: 1(Integer)
+<==    Columns: id, name, description, color, sort_order, status, create_time, update_time, is_deleted
+<==        Row: 1, Java, null, #E74C3C, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, Spring, null, #27AE60, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, Vue, null, #3498DB, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4, MySQL, null, #E67E22, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, Docker, null, #1ABC9C, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 6, Redis, null, #9B59B6, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 7, Go, null, #00ADD8, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 8, 算法, null, #F39C12, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 9, 设计模式, null, #E91E63, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 10, 最佳实践, null, #2ECC71, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 10
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4f64dba1]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4f64dba1]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4f64dba1]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4f64dba1]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@329af4d0] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@432103017 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE (username = ?)
+==> Parameters: yuannn(String)
+<==      Total: 0
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@329af4d0]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7c5fc9c] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1818777761 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will not be managed by Spring
+==>  Preparing: INSERT INTO sys_user ( username, password, nickname, role, status ) VALUES ( ?, ?, ?, ?, ? )
+==> Parameters: yuannn(String), 96e79218965eb72c92a549dd5a330112(String), yuannn(String), 0(Integer), 1(Integer)
+<==    Updates: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7c5fc9c]
+Creating a new SqlSession
+SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3e53bb88] was not registered for synchronization because synchronization is not active
+JDBC Connection [HikariProxyConnection@1384532789 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will not be managed by Spring
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE (username = ?)
+==> Parameters: yuannn(String)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 5, yuannn, 96e79218965eb72c92a549dd5a330112, yuannn, null, null, 0, 1, 2026-08-07 12:23:06, 2026-08-07 12:23:06
+<==      Total: 1
+Closing non transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@3e53bb88]
+Creating a new SqlSession
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a]
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ffb51fa]
+JDBC Connection [HikariProxyConnection@1597261809 wrapping com.mysql.cj.jdbc.ConnectionImpl@5a3ec0f2] will be managed by Spring
+JDBC Connection [HikariProxyConnection@97381631 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM article WHERE is_deleted = 0
+==>  Preparing: SELECT COUNT(*) AS total FROM article WHERE is_deleted = 0
+==> Parameters: 
+==> Parameters: 
+<==    Columns: total
+<==        Row: 8
+<==    Columns: total
+<==      Total: 1
+<==        Row: 8
+<==      Total: 1
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE is_deleted=0 ORDER BY is_top DESC,sort_order ASC,create_time DESC LIMIT ?
+==> Parameters: 10(Long)
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE is_deleted=0 ORDER BY is_top DESC,sort_order ASC,create_time DESC LIMIT ?
+==> Parameters: 5(Long)
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==        Row: 1, Spring Boot 3 快速入门指南, <<BLOB>>, 本文介绍 Spring Boot 3 的核心特性与快速搭建项目的方法。, null, 1, 1, 1280, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==        Row: 1, Spring Boot 3 快速入门指南, <<BLOB>>, 本文介绍 Spring Boot 3 的核心特性与快速搭建项目的方法。, null, 1, 1, 1280, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, Redis 缓存实战：从入门到精通, <<BLOB>>, 全面介绍 Redis 的数据结构、持久化方案以及常见问题的解决方案。, null, 2, 3, 1530, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, Vue 3 Composition API 实战, <<BLOB>>, 深入理解 Vue 3 Composition API 的使用场景与最佳实践。, null, 2, 2, 960, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, Redis 缓存实战：从入门到精通, <<BLOB>>, 全面介绍 Redis 的数据结构、持久化方案以及常见问题的解决方案。, null, 2, 3, 1530, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, MySQL 索引优化实践, <<BLOB>>, 分享 MySQL 索引优化的 10 条实用建议，助你写出高性能 SQL。, null, 3, 3, 2100, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, Vue 3 Composition API 实战, <<BLOB>>, 深入理解 Vue 3 Composition API 的使用场景与最佳实践。, null, 2, 2, 960, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4, Docker Compose 编排微服务, <<BLOB>>, 使用 Docker Compose 一键启动开发环境中的所有服务。, null, 1, 4, 756, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, MySQL 索引优化实践, <<BLOB>>, 分享 MySQL 索引优化的 10 条实用建议，助你写出高性能 SQL。, null, 3, 3, 2100, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 6, Go 语言并发编程模式, <<BLOB>>, Go 的 goroutine 和 channel 让并发编程变得简单，本文总结常见并发模式。, null, 4, 1, 830, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4, Docker Compose 编排微服务, <<BLOB>>, 使用 Docker Compose 一键启动开发环境中的所有服务。, null, 1, 4, 756, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 7, 关于技术写作的一些思考, <<BLOB>>, 聊聊我为什么开始写博客，以及技术写作带给我的收获。, null, 1, 5, 420, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 5
+<==        Row: 8, 设计模式：单例模式的 N 种写法, <<BLOB>>, 深入探讨单例模式的各种实现方式及其优缺点。, null, 3, 1, 0, 0, 0, 0, 0, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ffb51fa]
+<==      Total: 8
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a] from current transaction
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ffb51fa] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 1(Long)
+==> Parameters: 1(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 1, admin, e10adc3949ba59abbe56e057f20f883e, 管理员小明, https://example.com/avatars/admin.png, admin@blog.com, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==        Row: 1, admin, e10adc3949ba59abbe56e057f20f883e, 管理员小明, https://example.com/avatars/admin.png, admin@blog.com, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a]
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ffb51fa]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a] from current transaction
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ffb51fa] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 2(Long)
+==> Parameters: 2(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 2, zhangsan, e10adc3949ba59abbe56e057f20f883e, 张三, https://example.com/avatars/zhangsan.png, zhangsan@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 2, zhangsan, e10adc3949ba59abbe56e057f20f883e, 张三, https://example.com/avatars/zhangsan.png, zhangsan@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ffb51fa]
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ffb51fa] from current transaction
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ffb51fa]
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ffb51fa] from current transaction
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 3(Long)
+==> Parameters: 3(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 3, lisi, e10adc3949ba59abbe56e057f20f883e, 李四, https://example.com/avatars/lisi.png, lisi@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==        Row: 3, lisi, e10adc3949ba59abbe56e057f20f883e, 李四, https://example.com/avatars/lisi.png, lisi@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a]
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ffb51fa]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a] from current transaction
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ffb51fa] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ffb51fa]
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ffb51fa]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a] from current transaction
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ffb51fa]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6ffb51fa]
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 4(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 4, wangwu, e10adc3949ba59abbe56e057f20f883e, 王五, https://example.com/avatars/wangwu.png, wangwu@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@36777a6a]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2ed410ae]
+JDBC Connection [HikariProxyConnection@926154267 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT id,name,description,icon,sort_order,status,create_time,update_time,is_deleted FROM category WHERE is_deleted=0 AND (status = ?) ORDER BY sort_order ASC,create_time ASC
+==> Parameters: 1(Integer)
+<==    Columns: id, name, description, icon, sort_order, status, create_time, update_time, is_deleted
+<==        Row: 1, 后端开发, Java、Go、Python 等后端技术文章, null, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, 前端开发, Vue、React、CSS 等前端技术文章, null, 2, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, 数据库, MySQL、Redis、MongoDB 等数据库相关, null, 3, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4,  DevOps, CI/CD、Docker、K8s 等运维相关, null, 4, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, 杂谈, 技术之外的闲谈与思考, null, 5, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 5
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2ed410ae]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2ed410ae]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2ed410ae]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2ed410ae]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@64935ac2]
+JDBC Connection [HikariProxyConnection@1138247689 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT id,name,description,color,sort_order,status,create_time,update_time,is_deleted FROM tag WHERE is_deleted=0 AND (status = ?) ORDER BY sort_order ASC,create_time ASC
+==> Parameters: 1(Integer)
+<==    Columns: id, name, description, color, sort_order, status, create_time, update_time, is_deleted
+<==        Row: 1, Java, null, #E74C3C, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, Spring, null, #27AE60, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, Vue, null, #3498DB, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4, MySQL, null, #E67E22, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, Docker, null, #1ABC9C, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 6, Redis, null, #9B59B6, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 7, Go, null, #00ADD8, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 8, 算法, null, #F39C12, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 9, 设计模式, null, #E91E63, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 10, 最佳实践, null, #2ECC71, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 10
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@64935ac2]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@64935ac2]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@64935ac2]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@64935ac2]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@32e15539]
+JDBC Connection [HikariProxyConnection@499523100 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM article WHERE is_deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 8
+<==      Total: 1
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE is_deleted=0 ORDER BY is_top DESC,sort_order ASC,create_time DESC LIMIT ?
+==> Parameters: 5(Long)
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==        Row: 1, Spring Boot 3 快速入门指南, <<BLOB>>, 本文介绍 Spring Boot 3 的核心特性与快速搭建项目的方法。, null, 1, 1, 1280, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, Redis 缓存实战：从入门到精通, <<BLOB>>, 全面介绍 Redis 的数据结构、持久化方案以及常见问题的解决方案。, null, 2, 3, 1530, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, Vue 3 Composition API 实战, <<BLOB>>, 深入理解 Vue 3 Composition API 的使用场景与最佳实践。, null, 2, 2, 960, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, MySQL 索引优化实践, <<BLOB>>, 分享 MySQL 索引优化的 10 条实用建议，助你写出高性能 SQL。, null, 3, 3, 2100, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4, Docker Compose 编排微服务, <<BLOB>>, 使用 Docker Compose 一键启动开发环境中的所有服务。, null, 1, 4, 756, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 5
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@32e15539]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@32e15539] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 1, admin, e10adc3949ba59abbe56e057f20f883e, 管理员小明, https://example.com/avatars/admin.png, admin@blog.com, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@32e15539]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@32e15539] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 2(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 2, zhangsan, e10adc3949ba59abbe56e057f20f883e, 张三, https://example.com/avatars/zhangsan.png, zhangsan@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@32e15539]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@32e15539] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@32e15539]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@32e15539] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 3(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 3, lisi, e10adc3949ba59abbe56e057f20f883e, 李四, https://example.com/avatars/lisi.png, lisi@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@32e15539]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@32e15539] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@32e15539]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@32e15539]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@32e15539]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@32e15539]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@61876a36]
+JDBC Connection [HikariProxyConnection@552361535 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT id,name,description,icon,sort_order,status,create_time,update_time,is_deleted FROM category WHERE is_deleted=0 AND (status = ?) ORDER BY sort_order ASC,create_time ASC
+==> Parameters: 1(Integer)
+<==    Columns: id, name, description, icon, sort_order, status, create_time, update_time, is_deleted
+<==        Row: 1, 后端开发, Java、Go、Python 等后端技术文章, null, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, 前端开发, Vue、React、CSS 等前端技术文章, null, 2, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, 数据库, MySQL、Redis、MongoDB 等数据库相关, null, 3, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4,  DevOps, CI/CD、Docker、K8s 等运维相关, null, 4, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, 杂谈, 技术之外的闲谈与思考, null, 5, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 5
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@61876a36]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@61876a36]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@61876a36]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@61876a36]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57026343]
+JDBC Connection [HikariProxyConnection@344929884 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT id,name,description,color,sort_order,status,create_time,update_time,is_deleted FROM tag WHERE is_deleted=0 AND (status = ?) ORDER BY sort_order ASC,create_time ASC
+==> Parameters: 1(Integer)
+<==    Columns: id, name, description, color, sort_order, status, create_time, update_time, is_deleted
+<==        Row: 1, Java, null, #E74C3C, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, Spring, null, #27AE60, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, Vue, null, #3498DB, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4, MySQL, null, #E67E22, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, Docker, null, #1ABC9C, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 6, Redis, null, #9B59B6, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 7, Go, null, #00ADD8, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 8, 算法, null, #F39C12, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 9, 设计模式, null, #E91E63, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 10, 最佳实践, null, #2ECC71, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 10
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57026343]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57026343]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57026343]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@57026343]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4]
+JDBC Connection [HikariProxyConnection@1884370679 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM article WHERE is_deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 8
+<==      Total: 1
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE is_deleted=0 ORDER BY is_top DESC,sort_order ASC,create_time DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==        Row: 1, Spring Boot 3 快速入门指南, <<BLOB>>, 本文介绍 Spring Boot 3 的核心特性与快速搭建项目的方法。, null, 1, 1, 1280, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, Redis 缓存实战：从入门到精通, <<BLOB>>, 全面介绍 Redis 的数据结构、持久化方案以及常见问题的解决方案。, null, 2, 3, 1530, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, Vue 3 Composition API 实战, <<BLOB>>, 深入理解 Vue 3 Composition API 的使用场景与最佳实践。, null, 2, 2, 960, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, MySQL 索引优化实践, <<BLOB>>, 分享 MySQL 索引优化的 10 条实用建议，助你写出高性能 SQL。, null, 3, 3, 2100, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4, Docker Compose 编排微服务, <<BLOB>>, 使用 Docker Compose 一键启动开发环境中的所有服务。, null, 1, 4, 756, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 6, Go 语言并发编程模式, <<BLOB>>, Go 的 goroutine 和 channel 让并发编程变得简单，本文总结常见并发模式。, null, 4, 1, 830, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 7, 关于技术写作的一些思考, <<BLOB>>, 聊聊我为什么开始写博客，以及技术写作带给我的收获。, null, 1, 5, 420, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 8, 设计模式：单例模式的 N 种写法, <<BLOB>>, 深入探讨单例模式的各种实现方式及其优缺点。, null, 3, 1, 0, 0, 0, 0, 0, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 8
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 1, admin, e10adc3949ba59abbe56e057f20f883e, 管理员小明, https://example.com/avatars/admin.png, admin@blog.com, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 2(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 2, zhangsan, e10adc3949ba59abbe56e057f20f883e, 张三, https://example.com/avatars/zhangsan.png, zhangsan@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 3(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 3, lisi, e10adc3949ba59abbe56e057f20f883e, 李四, https://example.com/avatars/lisi.png, lisi@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 4(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 4, wangwu, e10adc3949ba59abbe56e057f20f883e, 王五, https://example.com/avatars/wangwu.png, wangwu@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@604811f4]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@187997ca]
+JDBC Connection [HikariProxyConnection@1691371222 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE id=? AND is_deleted=0
+==> Parameters: 1(Long)
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==        Row: 1, Spring Boot 3 快速入门指南, <<BLOB>>, 本文介绍 Spring Boot 3 的核心特性与快速搭建项目的方法。, null, 1, 1, 1280, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@187997ca]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@187997ca] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 1, admin, e10adc3949ba59abbe56e057f20f883e, 管理员小明, https://example.com/avatars/admin.png, admin@blog.com, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@187997ca]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@187997ca]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@187997ca]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@187997ca]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@33fa7373]
+JDBC Connection [HikariProxyConnection@424550526 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: UPDATE article SET view_count = view_count + 1 WHERE is_deleted=0 AND (id = ?)
+==> Parameters: 1(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@33fa7373]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@33fa7373]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@33fa7373]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@33fa7373]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@397a5ed1]
+JDBC Connection [HikariProxyConnection@777085981 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT id,name,description,icon,sort_order,status,create_time,update_time,is_deleted FROM category WHERE is_deleted=0 AND (status = ?) ORDER BY sort_order ASC,create_time ASC
+==> Parameters: 1(Integer)
+<==    Columns: id, name, description, icon, sort_order, status, create_time, update_time, is_deleted
+<==        Row: 1, 后端开发, Java、Go、Python 等后端技术文章, null, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, 前端开发, Vue、React、CSS 等前端技术文章, null, 2, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, 数据库, MySQL、Redis、MongoDB 等数据库相关, null, 3, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4,  DevOps, CI/CD、Docker、K8s 等运维相关, null, 4, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, 杂谈, 技术之外的闲谈与思考, null, 5, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 5
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@397a5ed1]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@397a5ed1]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@397a5ed1]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@397a5ed1]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f]
+JDBC Connection [HikariProxyConnection@1514233542 wrapping com.mysql.cj.jdbc.ConnectionImpl@5a3ec0f2] will be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM article WHERE is_deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 8
+<==      Total: 1
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE is_deleted=0 ORDER BY is_top DESC,sort_order ASC,create_time DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==        Row: 1, Spring Boot 3 快速入门指南, <<BLOB>>, 本文介绍 Spring Boot 3 的核心特性与快速搭建项目的方法。, null, 1, 1, 1281, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 12:23:45, 0
+<==        Row: 5, Redis 缓存实战：从入门到精通, <<BLOB>>, 全面介绍 Redis 的数据结构、持久化方案以及常见问题的解决方案。, null, 2, 3, 1530, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, Vue 3 Composition API 实战, <<BLOB>>, 深入理解 Vue 3 Composition API 的使用场景与最佳实践。, null, 2, 2, 960, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, MySQL 索引优化实践, <<BLOB>>, 分享 MySQL 索引优化的 10 条实用建议，助你写出高性能 SQL。, null, 3, 3, 2100, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4, Docker Compose 编排微服务, <<BLOB>>, 使用 Docker Compose 一键启动开发环境中的所有服务。, null, 1, 4, 756, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 6, Go 语言并发编程模式, <<BLOB>>, Go 的 goroutine 和 channel 让并发编程变得简单，本文总结常见并发模式。, null, 4, 1, 830, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 7, 关于技术写作的一些思考, <<BLOB>>, 聊聊我为什么开始写博客，以及技术写作带给我的收获。, null, 1, 5, 420, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 8, 设计模式：单例模式的 N 种写法, <<BLOB>>, 深入探讨单例模式的各种实现方式及其优缺点。, null, 3, 1, 0, 0, 0, 0, 0, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 8
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 1, admin, e10adc3949ba59abbe56e057f20f883e, 管理员小明, https://example.com/avatars/admin.png, admin@blog.com, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 2(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 2, zhangsan, e10adc3949ba59abbe56e057f20f883e, 张三, https://example.com/avatars/zhangsan.png, zhangsan@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 3(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 3, lisi, e10adc3949ba59abbe56e057f20f883e, 李四, https://example.com/avatars/lisi.png, lisi@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 4(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 4, wangwu, e10adc3949ba59abbe56e057f20f883e, 王五, https://example.com/avatars/wangwu.png, wangwu@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6b7e5b4f]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@71ba0f4e]
+JDBC Connection [HikariProxyConnection@398813662 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE id=? AND is_deleted=0
+==> Parameters: 1(Long)
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==        Row: 1, Spring Boot 3 快速入门指南, <<BLOB>>, 本文介绍 Spring Boot 3 的核心特性与快速搭建项目的方法。, null, 1, 1, 1281, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 12:23:45, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@71ba0f4e]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@71ba0f4e] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 1, admin, e10adc3949ba59abbe56e057f20f883e, 管理员小明, https://example.com/avatars/admin.png, admin@blog.com, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@71ba0f4e]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@71ba0f4e]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@71ba0f4e]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@71ba0f4e]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@585ac903]
+JDBC Connection [HikariProxyConnection@1217880638 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: UPDATE article SET view_count = view_count + 1 WHERE is_deleted=0 AND (id = ?)
+==> Parameters: 1(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@585ac903]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@585ac903]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@585ac903]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@585ac903]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@484ec2b1]
+JDBC Connection [HikariProxyConnection@251827401 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT id,name,description,icon,sort_order,status,create_time,update_time,is_deleted FROM category WHERE is_deleted=0 AND (status = ?) ORDER BY sort_order ASC,create_time ASC
+==> Parameters: 1(Integer)
+<==    Columns: id, name, description, icon, sort_order, status, create_time, update_time, is_deleted
+<==        Row: 1, 后端开发, Java、Go、Python 等后端技术文章, null, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, 前端开发, Vue、React、CSS 等前端技术文章, null, 2, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, 数据库, MySQL、Redis、MongoDB 等数据库相关, null, 3, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4,  DevOps, CI/CD、Docker、K8s 等运维相关, null, 4, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, 杂谈, 技术之外的闲谈与思考, null, 5, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 5
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@484ec2b1]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@484ec2b1]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@484ec2b1]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@484ec2b1]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56]
+JDBC Connection [HikariProxyConnection@347334665 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM article WHERE is_deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 8
+<==      Total: 1
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE is_deleted=0 ORDER BY is_top DESC,sort_order ASC,create_time DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==        Row: 1, Spring Boot 3 快速入门指南, <<BLOB>>, 本文介绍 Spring Boot 3 的核心特性与快速搭建项目的方法。, null, 1, 1, 1282, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 12:23:52, 0
+<==        Row: 5, Redis 缓存实战：从入门到精通, <<BLOB>>, 全面介绍 Redis 的数据结构、持久化方案以及常见问题的解决方案。, null, 2, 3, 1530, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, Vue 3 Composition API 实战, <<BLOB>>, 深入理解 Vue 3 Composition API 的使用场景与最佳实践。, null, 2, 2, 960, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, MySQL 索引优化实践, <<BLOB>>, 分享 MySQL 索引优化的 10 条实用建议，助你写出高性能 SQL。, null, 3, 3, 2100, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4, Docker Compose 编排微服务, <<BLOB>>, 使用 Docker Compose 一键启动开发环境中的所有服务。, null, 1, 4, 756, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 6, Go 语言并发编程模式, <<BLOB>>, Go 的 goroutine 和 channel 让并发编程变得简单，本文总结常见并发模式。, null, 4, 1, 830, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 7, 关于技术写作的一些思考, <<BLOB>>, 聊聊我为什么开始写博客，以及技术写作带给我的收获。, null, 1, 5, 420, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 8, 设计模式：单例模式的 N 种写法, <<BLOB>>, 深入探讨单例模式的各种实现方式及其优缺点。, null, 3, 1, 0, 0, 0, 0, 0, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 8
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 1, admin, e10adc3949ba59abbe56e057f20f883e, 管理员小明, https://example.com/avatars/admin.png, admin@blog.com, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 2(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 2, zhangsan, e10adc3949ba59abbe56e057f20f883e, 张三, https://example.com/avatars/zhangsan.png, zhangsan@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 3(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 3, lisi, e10adc3949ba59abbe56e057f20f883e, 李四, https://example.com/avatars/lisi.png, lisi@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 4(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 4, wangwu, e10adc3949ba59abbe56e057f20f883e, 王五, https://example.com/avatars/wangwu.png, wangwu@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@2c432d56]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62c4b871]
+JDBC Connection [HikariProxyConnection@1679014303 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE id=? AND is_deleted=0
+==> Parameters: 7(Long)
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==        Row: 7, 关于技术写作的一些思考, <<BLOB>>, 聊聊我为什么开始写博客，以及技术写作带给我的收获。, null, 1, 5, 420, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62c4b871]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62c4b871] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 1, admin, e10adc3949ba59abbe56e057f20f883e, 管理员小明, https://example.com/avatars/admin.png, admin@blog.com, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62c4b871]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62c4b871]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62c4b871]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@62c4b871]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7c349044]
+JDBC Connection [HikariProxyConnection@1138929310 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: UPDATE article SET view_count = view_count + 1 WHERE is_deleted=0 AND (id = ?)
+==> Parameters: 7(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7c349044]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7c349044]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7c349044]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7c349044]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7819e827]
+JDBC Connection [HikariProxyConnection@1654946722 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT id,name,description,icon,sort_order,status,create_time,update_time,is_deleted FROM category WHERE is_deleted=0 AND (status = ?) ORDER BY sort_order ASC,create_time ASC
+==> Parameters: 1(Integer)
+<==    Columns: id, name, description, icon, sort_order, status, create_time, update_time, is_deleted
+<==        Row: 1, 后端开发, Java、Go、Python 等后端技术文章, null, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, 前端开发, Vue、React、CSS 等前端技术文章, null, 2, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, 数据库, MySQL、Redis、MongoDB 等数据库相关, null, 3, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4,  DevOps, CI/CD、Docker、K8s 等运维相关, null, 4, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, 杂谈, 技术之外的闲谈与思考, null, 5, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 5
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7819e827]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7819e827]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7819e827]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@7819e827]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62]
+JDBC Connection [HikariProxyConnection@2060835862 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM article WHERE is_deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 8
+<==      Total: 1
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE is_deleted=0 ORDER BY is_top DESC,sort_order ASC,create_time DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==        Row: 1, Spring Boot 3 快速入门指南, <<BLOB>>, 本文介绍 Spring Boot 3 的核心特性与快速搭建项目的方法。, null, 1, 1, 1282, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 12:23:52, 0
+<==        Row: 5, Redis 缓存实战：从入门到精通, <<BLOB>>, 全面介绍 Redis 的数据结构、持久化方案以及常见问题的解决方案。, null, 2, 3, 1530, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, Vue 3 Composition API 实战, <<BLOB>>, 深入理解 Vue 3 Composition API 的使用场景与最佳实践。, null, 2, 2, 960, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, MySQL 索引优化实践, <<BLOB>>, 分享 MySQL 索引优化的 10 条实用建议，助你写出高性能 SQL。, null, 3, 3, 2100, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4, Docker Compose 编排微服务, <<BLOB>>, 使用 Docker Compose 一键启动开发环境中的所有服务。, null, 1, 4, 756, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 6, Go 语言并发编程模式, <<BLOB>>, Go 的 goroutine 和 channel 让并发编程变得简单，本文总结常见并发模式。, null, 4, 1, 830, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 7, 关于技术写作的一些思考, <<BLOB>>, 聊聊我为什么开始写博客，以及技术写作带给我的收获。, null, 1, 5, 421, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 12:24:02, 0
+<==        Row: 8, 设计模式：单例模式的 N 种写法, <<BLOB>>, 深入探讨单例模式的各种实现方式及其优缺点。, null, 3, 1, 0, 0, 0, 0, 0, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 8
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 1, admin, e10adc3949ba59abbe56e057f20f883e, 管理员小明, https://example.com/avatars/admin.png, admin@blog.com, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 2(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 2, zhangsan, e10adc3949ba59abbe56e057f20f883e, 张三, https://example.com/avatars/zhangsan.png, zhangsan@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 3(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 3, lisi, e10adc3949ba59abbe56e057f20f883e, 李四, https://example.com/avatars/lisi.png, lisi@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 4(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 4, wangwu, e10adc3949ba59abbe56e057f20f883e, 王五, https://example.com/avatars/wangwu.png, wangwu@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@732ebf62]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42aaf75c]
+JDBC Connection [HikariProxyConnection@333309728 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE id=? AND is_deleted=0
+==> Parameters: 8(Long)
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==        Row: 8, 设计模式：单例模式的 N 种写法, <<BLOB>>, 深入探讨单例模式的各种实现方式及其优缺点。, null, 3, 1, 0, 0, 0, 0, 0, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42aaf75c]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42aaf75c] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 3(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 3, lisi, e10adc3949ba59abbe56e057f20f883e, 李四, https://example.com/avatars/lisi.png, lisi@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42aaf75c]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42aaf75c]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42aaf75c]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42aaf75c]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4a946927]
+JDBC Connection [HikariProxyConnection@195390254 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: UPDATE article SET view_count = view_count + 1 WHERE is_deleted=0 AND (id = ?)
+==> Parameters: 8(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4a946927]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4a946927]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4a946927]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4a946927]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4d355aab]
+JDBC Connection [HikariProxyConnection@351607051 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT id,name,description,icon,sort_order,status,create_time,update_time,is_deleted FROM category WHERE is_deleted=0 AND (status = ?) ORDER BY sort_order ASC,create_time ASC
+==> Parameters: 1(Integer)
+<==    Columns: id, name, description, icon, sort_order, status, create_time, update_time, is_deleted
+<==        Row: 1, 后端开发, Java、Go、Python 等后端技术文章, null, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, 前端开发, Vue、React、CSS 等前端技术文章, null, 2, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, 数据库, MySQL、Redis、MongoDB 等数据库相关, null, 3, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4,  DevOps, CI/CD、Docker、K8s 等运维相关, null, 4, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, 杂谈, 技术之外的闲谈与思考, null, 5, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 5
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4d355aab]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4d355aab]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4d355aab]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4d355aab]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968]
+JDBC Connection [HikariProxyConnection@538033295 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM article WHERE is_deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 8
+<==      Total: 1
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE is_deleted=0 ORDER BY is_top DESC,sort_order ASC,create_time DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==        Row: 1, Spring Boot 3 快速入门指南, <<BLOB>>, 本文介绍 Spring Boot 3 的核心特性与快速搭建项目的方法。, null, 1, 1, 1282, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 12:23:52, 0
+<==        Row: 5, Redis 缓存实战：从入门到精通, <<BLOB>>, 全面介绍 Redis 的数据结构、持久化方案以及常见问题的解决方案。, null, 2, 3, 1530, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, Vue 3 Composition API 实战, <<BLOB>>, 深入理解 Vue 3 Composition API 的使用场景与最佳实践。, null, 2, 2, 960, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, MySQL 索引优化实践, <<BLOB>>, 分享 MySQL 索引优化的 10 条实用建议，助你写出高性能 SQL。, null, 3, 3, 2100, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4, Docker Compose 编排微服务, <<BLOB>>, 使用 Docker Compose 一键启动开发环境中的所有服务。, null, 1, 4, 756, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 6, Go 语言并发编程模式, <<BLOB>>, Go 的 goroutine 和 channel 让并发编程变得简单，本文总结常见并发模式。, null, 4, 1, 830, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 7, 关于技术写作的一些思考, <<BLOB>>, 聊聊我为什么开始写博客，以及技术写作带给我的收获。, null, 1, 5, 421, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 12:24:02, 0
+<==        Row: 8, 设计模式：单例模式的 N 种写法, <<BLOB>>, 深入探讨单例模式的各种实现方式及其优缺点。, null, 3, 1, 1, 0, 0, 0, 0, 0, 1, 2026-08-07 10:49:45, 2026-08-07 12:24:07, 0
+<==      Total: 8
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 1, admin, e10adc3949ba59abbe56e057f20f883e, 管理员小明, https://example.com/avatars/admin.png, admin@blog.com, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 2(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 2, zhangsan, e10adc3949ba59abbe56e057f20f883e, 张三, https://example.com/avatars/zhangsan.png, zhangsan@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 3(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 3, lisi, e10adc3949ba59abbe56e057f20f883e, 李四, https://example.com/avatars/lisi.png, lisi@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 4(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 4, wangwu, e10adc3949ba59abbe56e057f20f883e, 王五, https://example.com/avatars/wangwu.png, wangwu@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@4c358968]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@55bf73fb]
+JDBC Connection [HikariProxyConnection@42269713 wrapping com.mysql.cj.jdbc.ConnectionImpl@5a3ec0f2] will be managed by Spring
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE id=? AND is_deleted=0
+==> Parameters: 5(Long)
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==        Row: 5, Redis 缓存实战：从入门到精通, <<BLOB>>, 全面介绍 Redis 的数据结构、持久化方案以及常见问题的解决方案。, null, 2, 3, 1530, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@55bf73fb]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@55bf73fb] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 2(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 2, zhangsan, e10adc3949ba59abbe56e057f20f883e, 张三, https://example.com/avatars/zhangsan.png, zhangsan@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@55bf73fb]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@55bf73fb]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@55bf73fb]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@55bf73fb]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6813a56d]
+JDBC Connection [HikariProxyConnection@389359616 wrapping com.mysql.cj.jdbc.ConnectionImpl@5a3ec0f2] will be managed by Spring
+==>  Preparing: UPDATE article SET view_count = view_count + 1 WHERE is_deleted=0 AND (id = ?)
+==> Parameters: 5(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6813a56d]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6813a56d]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6813a56d]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6813a56d]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@203208aa]
+JDBC Connection [HikariProxyConnection@2012944081 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT id,name,description,icon,sort_order,status,create_time,update_time,is_deleted FROM category WHERE is_deleted=0 AND (status = ?) ORDER BY sort_order ASC,create_time ASC
+==> Parameters: 1(Integer)
+<==    Columns: id, name, description, icon, sort_order, status, create_time, update_time, is_deleted
+<==        Row: 1, 后端开发, Java、Go、Python 等后端技术文章, null, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, 前端开发, Vue、React、CSS 等前端技术文章, null, 2, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, 数据库, MySQL、Redis、MongoDB 等数据库相关, null, 3, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4,  DevOps, CI/CD、Docker、K8s 等运维相关, null, 4, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, 杂谈, 技术之外的闲谈与思考, null, 5, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 5
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@203208aa]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@203208aa]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@203208aa]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@203208aa]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b]
+JDBC Connection [HikariProxyConnection@1779894160 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM article WHERE is_deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 8
+<==      Total: 1
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE is_deleted=0 ORDER BY is_top DESC,sort_order ASC,create_time DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==        Row: 1, Spring Boot 3 快速入门指南, <<BLOB>>, 本文介绍 Spring Boot 3 的核心特性与快速搭建项目的方法。, null, 1, 1, 1282, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 12:23:52, 0
+<==        Row: 5, Redis 缓存实战：从入门到精通, <<BLOB>>, 全面介绍 Redis 的数据结构、持久化方案以及常见问题的解决方案。, null, 2, 3, 1531, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 12:24:08, 0
+<==        Row: 2, Vue 3 Composition API 实战, <<BLOB>>, 深入理解 Vue 3 Composition API 的使用场景与最佳实践。, null, 2, 2, 960, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, MySQL 索引优化实践, <<BLOB>>, 分享 MySQL 索引优化的 10 条实用建议，助你写出高性能 SQL。, null, 3, 3, 2100, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4, Docker Compose 编排微服务, <<BLOB>>, 使用 Docker Compose 一键启动开发环境中的所有服务。, null, 1, 4, 756, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 6, Go 语言并发编程模式, <<BLOB>>, Go 的 goroutine 和 channel 让并发编程变得简单，本文总结常见并发模式。, null, 4, 1, 830, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 7, 关于技术写作的一些思考, <<BLOB>>, 聊聊我为什么开始写博客，以及技术写作带给我的收获。, null, 1, 5, 421, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 12:24:02, 0
+<==        Row: 8, 设计模式：单例模式的 N 种写法, <<BLOB>>, 深入探讨单例模式的各种实现方式及其优缺点。, null, 3, 1, 1, 0, 0, 0, 0, 0, 1, 2026-08-07 10:49:45, 2026-08-07 12:24:07, 0
+<==      Total: 8
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 1, admin, e10adc3949ba59abbe56e057f20f883e, 管理员小明, https://example.com/avatars/admin.png, admin@blog.com, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 2(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 2, zhangsan, e10adc3949ba59abbe56e057f20f883e, 张三, https://example.com/avatars/zhangsan.png, zhangsan@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 3(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 3, lisi, e10adc3949ba59abbe56e057f20f883e, 李四, https://example.com/avatars/lisi.png, lisi@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 4(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 4, wangwu, e10adc3949ba59abbe56e057f20f883e, 王五, https://example.com/avatars/wangwu.png, wangwu@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@59d8cd0b]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6929fee4]
+JDBC Connection [HikariProxyConnection@1241452860 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE id=? AND is_deleted=0
+==> Parameters: 2(Long)
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==        Row: 2, Vue 3 Composition API 实战, <<BLOB>>, 深入理解 Vue 3 Composition API 的使用场景与最佳实践。, null, 2, 2, 960, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6929fee4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6929fee4] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 2(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 2, zhangsan, e10adc3949ba59abbe56e057f20f883e, 张三, https://example.com/avatars/zhangsan.png, zhangsan@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6929fee4]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6929fee4]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6929fee4]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@6929fee4]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@543e39db]
+JDBC Connection [HikariProxyConnection@58709053 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: UPDATE article SET view_count = view_count + 1 WHERE is_deleted=0 AND (id = ?)
+==> Parameters: 2(Long)
+<==    Updates: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@543e39db]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@543e39db]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@543e39db]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@543e39db]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@438d2288]
+JDBC Connection [HikariProxyConnection@1684820495 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT id,name,description,icon,sort_order,status,create_time,update_time,is_deleted FROM category WHERE is_deleted=0 AND (status = ?) ORDER BY sort_order ASC,create_time ASC
+==> Parameters: 1(Integer)
+<==    Columns: id, name, description, icon, sort_order, status, create_time, update_time, is_deleted
+<==        Row: 1, 后端开发, Java、Go、Python 等后端技术文章, null, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 2, 前端开发, Vue、React、CSS 等前端技术文章, null, 2, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 3, 数据库, MySQL、Redis、MongoDB 等数据库相关, null, 3, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4,  DevOps, CI/CD、Docker、K8s 等运维相关, null, 4, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 5, 杂谈, 技术之外的闲谈与思考, null, 5, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==      Total: 5
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@438d2288]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@438d2288]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@438d2288]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@438d2288]
+Creating a new SqlSession
+Registering transaction synchronization for SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4]
+JDBC Connection [HikariProxyConnection@646592468 wrapping com.mysql.cj.jdbc.ConnectionImpl@4bc15b04] will be managed by Spring
+==>  Preparing: SELECT COUNT(*) AS total FROM article WHERE is_deleted = 0
+==> Parameters: 
+<==    Columns: total
+<==        Row: 8
+<==      Total: 1
+==>  Preparing: SELECT id,title,content,summary,cover_image,author_id,category_id,view_count,like_count,comment_count,sort_order,status,is_top,allow_comment,create_time,update_time,is_deleted FROM article WHERE is_deleted=0 ORDER BY is_top DESC,sort_order ASC,create_time DESC LIMIT ?
+==> Parameters: 10(Long)
+<==    Columns: id, title, content, summary, cover_image, author_id, category_id, view_count, like_count, comment_count, sort_order, status, is_top, allow_comment, create_time, update_time, is_deleted
+<==        Row: 1, Spring Boot 3 快速入门指南, <<BLOB>>, 本文介绍 Spring Boot 3 的核心特性与快速搭建项目的方法。, null, 1, 1, 1282, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 12:23:52, 0
+<==        Row: 5, Redis 缓存实战：从入门到精通, <<BLOB>>, 全面介绍 Redis 的数据结构、持久化方案以及常见问题的解决方案。, null, 2, 3, 1531, 0, 0, 0, 1, 1, 1, 2026-08-07 10:49:45, 2026-08-07 12:24:08, 0
+<==        Row: 2, Vue 3 Composition API 实战, <<BLOB>>, 深入理解 Vue 3 Composition API 的使用场景与最佳实践。, null, 2, 2, 961, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 12:24:10, 0
+<==        Row: 3, MySQL 索引优化实践, <<BLOB>>, 分享 MySQL 索引优化的 10 条实用建议，助你写出高性能 SQL。, null, 3, 3, 2100, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 4, Docker Compose 编排微服务, <<BLOB>>, 使用 Docker Compose 一键启动开发环境中的所有服务。, null, 1, 4, 756, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 6, Go 语言并发编程模式, <<BLOB>>, Go 的 goroutine 和 channel 让并发编程变得简单，本文总结常见并发模式。, null, 4, 1, 830, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45, 0
+<==        Row: 7, 关于技术写作的一些思考, <<BLOB>>, 聊聊我为什么开始写博客，以及技术写作带给我的收获。, null, 1, 5, 421, 0, 0, 0, 1, 0, 1, 2026-08-07 10:49:45, 2026-08-07 12:24:02, 0
+<==        Row: 8, 设计模式：单例模式的 N 种写法, <<BLOB>>, 深入探讨单例模式的各种实现方式及其优缺点。, null, 3, 1, 1, 0, 0, 0, 0, 0, 1, 2026-08-07 10:49:45, 2026-08-07 12:24:07, 0
+<==      Total: 8
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 1(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 1, admin, e10adc3949ba59abbe56e057f20f883e, 管理员小明, https://example.com/avatars/admin.png, admin@blog.com, 1, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 2(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 2, zhangsan, e10adc3949ba59abbe56e057f20f883e, 张三, https://example.com/avatars/zhangsan.png, zhangsan@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 3(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 3, lisi, e10adc3949ba59abbe56e057f20f883e, 李四, https://example.com/avatars/lisi.png, lisi@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4] from current transaction
+==>  Preparing: SELECT id,username,password,nickname,avatar,email,role,status,create_time,update_time FROM sys_user WHERE id=?
+==> Parameters: 4(Long)
+<==    Columns: id, username, password, nickname, avatar, email, role, status, create_time, update_time
+<==        Row: 4, wangwu, e10adc3949ba59abbe56e057f20f883e, 王五, https://example.com/avatars/wangwu.png, wangwu@blog.com, 0, 1, 2026-08-07 10:49:45, 2026-08-07 10:49:45
+<==      Total: 1
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4]
+Fetched SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4] from current transaction
+Releasing transactional SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4]
+Transaction synchronization committing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4]
+Transaction synchronization deregistering SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4]
+Transaction synchronization closing SqlSession [org.apache.ibatis.session.defaults.DefaultSqlSession@42fc00f4]

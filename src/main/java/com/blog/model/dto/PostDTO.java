@@ -3,7 +3,6 @@ package com.blog.model.dto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
-import java.time.LocalDateTime;
 
 /**
  * 文章DTO
@@ -61,8 +60,38 @@ public class PostDTO {
     private Integer allowComment;
 
     /**
+     * 作者ID
+     */
+    private Long authorId;
+
+    /**
+     * 浏览量
+     */
+    private Integer viewCount;
+
+    /**
+     * 点赞数
+     */
+    private Integer likeCount;
+
+    /**
+     * 评论数
+     */
+    private Integer commentCount;
+
+    /**
      * 作者名称（仅用于展示，不存储到数据库）
      */
     private String authorName;
+
+    /**
+     * 创建时间（ISO 格式字符串，仅用于展示）
+     */
+    private String createTime;
+
+    /**
+     * 更新时间（ISO 格式字符串，仅用于展示）
+     */
+    private String updateTime;
 
 }

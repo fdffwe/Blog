@@ -18,6 +18,9 @@
               <el-option label="已发布" :value="1" />
             </el-select>
           </el-form-item>
+          <el-form-item label="仅看我的文章">
+            <el-switch v-model="searchForm.onlyMine" />
+          </el-form-item>
           <el-form-item>
             <el-button type="primary" @click="loadPosts">搜索</el-button>
             <el-button @click="resetSearch">重置</el-button>
@@ -52,14 +55,24 @@
           </template>
         </el-table-column>
         
-        <el-table-column label="操作" width="200" fixed="right">
+        <el-table-column label="操作" width="260" fixed="right">
           <template #default="scope">
-            <el-button type="primary" size="small" @click="editPost(scope.row)">
+            <el-button type="primary" size="small" plain @click="viewPost(scope.row)">
+              查看
+            </el-button>
+            <!-- 前端越权控制：仅文章作者或管理员显示编辑/删除（后端亦有兜底） -->
+            <el-button
+              v-if="isAdmin || scope.row.authorId === authStore.userInfo?.id"
+              type="primary"
+              size="small"
+              @click="editPost(scope.row)"
+            >
               编辑
             </el-button>
-            <el-button 
-              type="danger" 
-              size="small" 
+            <el-button
+              v-if="isAdmin || scope.row.authorId === authStore.userInfo?.id"
+              type="danger"
+              size="small"
               @click="deletePost(scope.row)"
             >
               删除
@@ -84,19 +97,24 @@
 </template>
 
 <script setup lang="ts">
-import { ref, reactive, onMounted } from 'vue'
+import { ref, reactive, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus } from '@element-plus/icons-vue'
 import { getPostList, deletePost as apiDeletePost } from '@/api/post'
+import { useAuthStore } from '@/stores/auth'
+import type { Post } from '@/types/api'
 
 const router = useRouter()
+const authStore = useAuthStore()
+const isAdmin = computed(() => authStore.userInfo?.role === 1)
 
 const loading = ref(false)
-const posts = ref([])
+const posts = ref<Post[]>([])
 
 const searchForm = reactive({
-  status: null as number | null
+  status: null as number | null,
+  onlyMine: false
 })
 
 const pagination = reactive({
@@ -112,17 +130,21 @@ onMounted(() => {
 const loadPosts = async () => {
   try {
     loading.value = true
-    const params = {
+    const params: { page: number; size: number; status?: number; authorId?: number } = {
       page: pagination.current,
       size: pagination.size
     }
     if (searchForm.status !== null) {
       params.status = searchForm.status
     }
-    
+    // 勾选「仅看我的文章」时按当前登录用户筛选
+    if (searchForm.onlyMine && authStore.userInfo) {
+      params.authorId = authStore.userInfo.id
+    }
+
     const data = await getPostList(params)
-    posts.value = data
-    pagination.total = data.length // 这里简化处理，实际应该有总数
+    posts.value = data.records
+    pagination.total = data.total
   } catch (error) {
     console.error('加载文章列表失败:', error)
     ElMessage.error('加载文章列表失败')
@@ -133,6 +155,7 @@ const loadPosts = async () => {
 
 const resetSearch = () => {
   searchForm.status = null
+  searchForm.onlyMine = false
   pagination.current = 1
   loadPosts()
 }
@@ -146,8 +169,8 @@ const editPost = (post: any) => {
 }
 
 const viewPost = (post: any) => {
-  // 在新窗口打开文章详情
-  window.open(`/#/post/${post.id}`, '_blank')
+  // 跳转到文章详情页（任何登录用户均可查看公开文章完整内容）
+  router.push(`/dashboard/posts/detail/${post.id}`)
 }
 
 const deletePost = async (post: any) => {

@@ -12,6 +12,15 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class GlobalExceptionHandler {
 
     /**
+     * 捕获无权限异常（返回 code=403）
+     */
+    @ExceptionHandler(PermissionDeniedException.class)
+    public Result<Void> handlePermissionDenied(PermissionDeniedException e) {
+        log.warn("无权限操作: {}", e.getMessage());
+        return Result.error(403, e.getMessage());
+    }
+
+    /**
      * 捕获运行时异常
      */
     @ExceptionHandler(RuntimeException.class)

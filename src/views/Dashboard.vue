@@ -90,11 +90,11 @@
                   <el-icon><Plus /></el-icon>
                   写文章
                 </el-button>
-                <el-button type="success" @click="goToCategories">
+                <el-button v-if="isAdmin" type="success" @click="goToCategories">
                   <el-icon><FolderAdd /></el-icon>
                   管理分类
                 </el-button>
-                <el-button type="warning" @click="goToTags">
+                <el-button v-if="isAdmin" type="warning" @click="goToTags">
                   <el-icon><PriceTag /></el-icon>
                   管理标签
                 </el-button>
@@ -108,15 +108,19 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { useAuthStore } from '@/stores/auth'
 import Layout from '@/components/Layout.vue'
 import { Document, Folder, PriceTag, View, Plus, FolderAdd } from '@element-plus/icons-vue'
 import { getPostList } from '@/api/post'
 import { getCategoryList } from '@/api/category'
 import { getTagList } from '@/api/tag'
+import type { Post } from '@/types/api'
 
 const router = useRouter()
+const authStore = useAuthStore()
+const isAdmin = computed(() => authStore.userInfo?.role === 1)
 
 const stats = ref({
   postsCount: 0,
@@ -125,7 +129,7 @@ const stats = ref({
   totalViews: 0
 })
 
-const recentPosts = ref([])
+const recentPosts = ref<Post[]>([])
 
 onMounted(async () => {
   await loadDashboardData()
@@ -133,11 +137,11 @@ onMounted(async () => {
 
 const loadDashboardData = async () => {
   try {
-    // 加载文章列表
+    // 加载文章列表（total 为文章总数，records 为最近文章）
     const posts = await getPostList({ page: 1, size: 5 })
-    recentPosts.value = posts
-    stats.value.postsCount = posts.length
-    stats.value.totalViews = posts.reduce((sum: number, post: any) => sum + (post.viewCount || 0), 0)
+    recentPosts.value = posts.records
+    stats.value.postsCount = posts.total
+    stats.value.totalViews = posts.records.reduce((sum: number, post: any) => sum + (post.viewCount || 0), 0)
     
     // 加载分类数量
     const categories = await getCategoryList(1)

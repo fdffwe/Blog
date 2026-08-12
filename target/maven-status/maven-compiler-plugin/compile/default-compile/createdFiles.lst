@@ -1,5 +1,8 @@
 com/blog/controller/UserController.class
+com/blog/config/MybatisPlusConfig.class
 com/blog/mapper/CategoryMapper.class
+com/blog/mapper/CommentMapper.class
+com/blog/controller/CommentController.class
 com/blog/entity/User.class
 com/blog/common/GlobalExceptionHandler.class
 com/blog/service/impl/TagServiceImpl.class
@@ -7,6 +10,7 @@ com/blog/controller/CategoryController.class
 com/blog/service/UserService.class
 com/blog/service/impl/UserServiceImpl.class
 com/blog/model/dto/PostDTO.class
+com/blog/model/dto/ProfileDTO.class
 com/blog/mapper/UserMapper.class
 com/blog/common/JwtUtil.class
 com/blog/service/PostService.class
@@ -15,7 +19,10 @@ com/blog/mapper/TagMapper.class
 com/blog/entity/Tag.class
 com/blog/service/impl/CategoryServiceImpl.class
 com/blog/common/JwtInterceptor.class
+com/blog/common/RequireAdmin.class
 com/blog/controller/PostController.class
+com/blog/entity/Comment.class
+com/blog/common/PermissionDeniedException.class
 com/blog/controller/TagController.class
 com/blog/common/Result.class
 com/blog/service/impl/PostServiceImpl.class
@@ -26,6 +33,10 @@ com/blog/service/CategoryService.class
 com/blog/service/TagService.class
 com/blog/config/CorsConfig.class
 com/blog/controller/TestController.class
+com/blog/model/dto/CommentDTO.class
+com/blog/service/CommentService.class
 com/blog/entity/Post.class
+com/blog/model/dto/CommentCreateDTO.class
 com/blog/entity/Category.class
 com/blog/common/WebMvcConfig.class
+com/blog/service/impl/CommentServiceImpl.class

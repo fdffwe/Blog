@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
  * 标签实体类
  */
 @Data
-@TableName("sys_tag")
+@TableName("tag")
 public class Tag {
 
     /**
@@ -55,9 +55,8 @@ public class Tag {
     private LocalDateTime updateTime;
 
     /**
-     * 删除时间（软删除标记）
+     * 逻辑删除标记：0-未删，1-已删
      */
-    @TableLogic
-    private LocalDateTime deleteTime;
+    private Integer isDeleted;
 
 }

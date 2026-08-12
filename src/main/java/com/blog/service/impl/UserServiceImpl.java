@@ -9,6 +9,7 @@ import com.blog.model.dto.LoginDTO;
 import com.blog.service.UserService;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
+import org.springframework.util.StringUtils;
 
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
@@ -76,13 +77,52 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         
         // 5. 生成JWT token
         String token = jwtUtil.generateToken(user.getId(), user.getUsername(), user.getRole());
-        
-        // 6. 构建返回结果
+
+        // 6. 构建返回结果（userInfo 脱敏，不返回密码）
+        user.setPassword(null);
         Map<String, Object> result = new HashMap<>();
         result.put("token", token);
         result.put("userInfo", user);
-        
+
         return result;
+    }
+
+    @Override
+    public User getUserInfo(Long userId) {
+        User user = this.getById(userId);
+        if (user == null) {
+            throw new RuntimeException("用户不存在");
+        }
+        // 脱敏，不返回密码
+        user.setPassword(null);
+        return user;
+    }
+
+    @Override
+    public void updateProfile(Long userId, String nickname, String oldPassword, String newPassword) {
+        User user = this.getById(userId);
+        if (user == null) {
+            throw new RuntimeException("用户不存在");
+        }
+
+        // 修改昵称
+        if (StringUtils.hasText(nickname)) {
+            user.setNickname(nickname);
+        }
+
+        // 修改密码：需校验原密码
+        if (StringUtils.hasText(newPassword)) {
+            if (!StringUtils.hasText(oldPassword)) {
+                throw new RuntimeException("请输入原密码");
+            }
+            String encryptedOld = DigestUtils.md5DigestAsHex(oldPassword.getBytes(StandardCharsets.UTF_8));
+            if (!user.getPassword().equals(encryptedOld)) {
+                throw new RuntimeException("原密码错误");
+            }
+            user.setPassword(DigestUtils.md5DigestAsHex(newPassword.getBytes(StandardCharsets.UTF_8)));
+        }
+
+        this.updateById(user);
     }
 
 }

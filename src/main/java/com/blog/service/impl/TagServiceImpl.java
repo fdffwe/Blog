@@ -21,11 +21,10 @@ public class TagServiceImpl extends ServiceImpl<TagMapper, Tag> implements TagSe
 
     @Override
     public Long createTag(Tag tag) {
-        // 检查标签名称是否已存在
+        // 检查标签名称是否已存在（逻辑删除由 @TableLogic 自动过滤）
         if (StringUtils.hasText(tag.getName())) {
             LambdaQueryWrapper<Tag> wrapper = new LambdaQueryWrapper<>();
-            wrapper.eq(Tag::getName, tag.getName())
-                   .isNull(Tag::getDeleteTime);
+            wrapper.eq(Tag::getName, tag.getName());
             if (this.count(wrapper) > 0) {
                 throw new RuntimeException("标签名称已存在");
             }
@@ -41,16 +40,15 @@ public class TagServiceImpl extends ServiceImpl<TagMapper, Tag> implements TagSe
     @Override
     public void updateTag(Tag tag) {
         Tag existingTag = this.getById(tag.getId());
-        if (existingTag == null || existingTag.getDeleteTime() != null) {
+        if (existingTag == null || existingTag.getIsDeleted() == 1) {
             throw new RuntimeException("标签不存在");
         }
-        
-        // 检查标签名称是否与其他标签重名
+
+        // 检查标签名称是否与其他标签重名（逻辑删除由 @TableLogic 自动过滤）
         if (StringUtils.hasText(tag.getName())) {
             LambdaQueryWrapper<Tag> wrapper = new LambdaQueryWrapper<>();
             wrapper.eq(Tag::getName, tag.getName())
-                   .ne(Tag::getId, tag.getId())
-                   .isNull(Tag::getDeleteTime);
+                   .ne(Tag::getId, tag.getId());
             if (this.count(wrapper) > 0) {
                 throw new RuntimeException("标签名称已存在");
             }
@@ -63,19 +61,21 @@ public class TagServiceImpl extends ServiceImpl<TagMapper, Tag> implements TagSe
     @Override
     public void deleteTag(Long id) {
         Tag tag = this.getById(id);
-        if (tag == null || tag.getDeleteTime() != null) {
+        if (tag == null || tag.getIsDeleted() == 1) {
             throw new RuntimeException("标签不存在");
         }
-        
-        // 软删除
-        tag.setDeleteTime(LocalDateTime.now());
-        this.updateById(tag);
+
+        // 软删除：显式 UPDATE（updateById 的 SET 子句会排除逻辑删除字段，removeById
+        // 又因 update_time 填充字段为 null 而失败，详见 TagMapper.logicDeleteById）
+        if (this.baseMapper.logicDeleteById(id) == 0) {
+            throw new RuntimeException("标签不存在");
+        }
     }
 
     @Override
     public Tag getTagDetail(Long id) {
         Tag tag = this.getById(id);
-        if (tag == null || tag.getDeleteTime() != null) {
+        if (tag == null || tag.getIsDeleted() == 1) {
             throw new RuntimeException("标签不存在或已被删除");
         }
         return tag;
@@ -89,8 +89,8 @@ public class TagServiceImpl extends ServiceImpl<TagMapper, Tag> implements TagSe
             wrapper.eq(Tag::getStatus, status);
         }
         
-        wrapper.isNull(Tag::getDeleteTime)
-               .orderByAsc(Tag::getSortOrder, Tag::getCreateTime);
+        // 逻辑删除由 @TableLogic 自动过滤
+        wrapper.orderByAsc(Tag::getSortOrder, Tag::getCreateTime);
         
         return this.list(wrapper);
     }

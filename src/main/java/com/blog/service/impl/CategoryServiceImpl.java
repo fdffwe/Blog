@@ -21,11 +21,10 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryMapper, Category> i
 
     @Override
     public Long createCategory(Category category) {
-        // 检查分类名称是否已存在
+        // 检查分类名称是否已存在（逻辑删除由 @TableLogic 自动过滤）
         if (StringUtils.hasText(category.getName())) {
             LambdaQueryWrapper<Category> wrapper = new LambdaQueryWrapper<>();
-            wrapper.eq(Category::getName, category.getName())
-                   .isNull(Category::getDeleteTime);
+            wrapper.eq(Category::getName, category.getName());
             if (this.count(wrapper) > 0) {
                 throw new RuntimeException("分类名称已存在");
             }
@@ -41,16 +40,15 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryMapper, Category> i
     @Override
     public void updateCategory(Category category) {
         Category existingCategory = this.getById(category.getId());
-        if (existingCategory == null || existingCategory.getDeleteTime() != null) {
+        if (existingCategory == null || existingCategory.getIsDeleted() == 1) {
             throw new RuntimeException("分类不存在");
         }
-        
-        // 检查分类名称是否与其他分类重名
+
+        // 检查分类名称是否与其他分类重名（逻辑删除由 @TableLogic 自动过滤）
         if (StringUtils.hasText(category.getName())) {
             LambdaQueryWrapper<Category> wrapper = new LambdaQueryWrapper<>();
             wrapper.eq(Category::getName, category.getName())
-                   .ne(Category::getId, category.getId())
-                   .isNull(Category::getDeleteTime);
+                   .ne(Category::getId, category.getId());
             if (this.count(wrapper) > 0) {
                 throw new RuntimeException("分类名称已存在");
             }
@@ -63,19 +61,21 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryMapper, Category> i
     @Override
     public void deleteCategory(Long id) {
         Category category = this.getById(id);
-        if (category == null || category.getDeleteTime() != null) {
+        if (category == null || category.getIsDeleted() == 1) {
             throw new RuntimeException("分类不存在");
         }
-        
-        // 软删除
-        category.setDeleteTime(LocalDateTime.now());
-        this.updateById(category);
+
+        // 软删除：显式 UPDATE（updateById 的 SET 子句会排除逻辑删除字段，removeById
+        // 又因 update_time 填充字段为 null 而失败，详见 CategoryMapper.logicDeleteById）
+        if (this.baseMapper.logicDeleteById(id) == 0) {
+            throw new RuntimeException("分类不存在");
+        }
     }
 
     @Override
     public Category getCategoryDetail(Long id) {
         Category category = this.getById(id);
-        if (category == null || category.getDeleteTime() != null) {
+        if (category == null || category.getIsDeleted() == 1) {
             throw new RuntimeException("分类不存在或已被删除");
         }
         return category;
@@ -89,8 +89,8 @@ public class CategoryServiceImpl extends ServiceImpl<CategoryMapper, Category> i
             wrapper.eq(Category::getStatus, status);
         }
         
-        wrapper.isNull(Category::getDeleteTime)
-               .orderByAsc(Category::getSortOrder, Category::getCreateTime);
+        // 逻辑删除由 @TableLogic 自动过滤
+        wrapper.orderByAsc(Category::getSortOrder, Category::getCreateTime);
         
         return this.list(wrapper);
     }

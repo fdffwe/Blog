@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
  * 分类实体类
  */
 @Data
-@TableName("sys_category")
+@TableName("category")
 public class Category {
 
     /**
@@ -55,9 +55,8 @@ public class Category {
     private LocalDateTime updateTime;
 
     /**
-     * 删除时间（软删除标记）
+     * 逻辑删除标记：0-未删，1-已删
      */
-    @TableLogic
-    private LocalDateTime deleteTime;
+    private Integer isDeleted;
 
 }
